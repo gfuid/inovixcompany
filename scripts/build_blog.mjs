@@ -447,6 +447,32 @@ const newCards = posts.map((p) => ({
 const allCards = [...newCards, ...oldCards.map((c) => ({ ...c, image: coverAlt[c.slug] ? coverPath(c.slug) : c.image }))];
 let index = index0.replace(dataMatch[0], () => `const BLOG_DATA = ${JSON.stringify(allCards, null, 2)};`);
 index = index.replace(/All Articles \(\d+\)/, `All Articles (${allCards.length})`);
+
+// Static cards in the HTML so crawlers find every post without running JS
+// (the page script re-renders the same cards for filtering and search).
+const staticCards = allCards.map((b) => `      <a href="/blog/${b.slug}" class="blog-card" data-bcat="${b.bcat}">
+        <div class="blog-card-media">
+          <img src="${b.image || '/blog/inovix-500-rs-website-plan.jpg'}" alt="${attr(b.title)}" loading="lazy" width="1200" height="630" />
+        </div>
+        <div class="blog-card-top">
+          <div class="blog-badge-row">
+            <span class="blog-badge ${b.badgeClass}">${attr(b.badge)}</span>
+            <span class="blog-read-time">${b.readTime}</span>
+          </div>
+          <h2 class="blog-title">${attr(b.title)}</h2>
+          <p class="blog-excerpt">${attr(b.excerpt)}</p>
+        </div>
+        <div class="blog-card-meta">
+          <div class="blog-stats-pill">${attr(b.statsPill)}</div>
+          <div class="blog-footer-row">
+            <span class="blog-date">${b.date}</span>
+            <span class="read-article-btn">Open Dedicated Guide ↗</span>
+          </div>
+        </div>
+      </a>`).join('\n');
+const gridRe = /(<div class="blog-grid" id="blogGrid">)[\s\S]*?(<\/div>\s*<\/div>\s*<!-- Footer -->)/;
+if (!gridRe.test(index)) throw new Error('blog grid not found in blog/index.html');
+index = index.replace(gridRe, (m, open, close) => `${open}\n${staticCards}\n    ${close}`);
 write('blog/index.html', index);
 console.log(`blog index cards: ${allCards.length}`);
 
