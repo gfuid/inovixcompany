@@ -410,7 +410,7 @@ ${relatedCards(p)}
           <li><a href="/work">Live Builds</a></li>
           <li><a href="/pricing">Pricing Plans</a></li>
           <li><a href="/process">4-Step Process</a></li>
-          <li><a href="/tools">16 Free Tools</a></li>
+          <li><a href="/tools">Free Online Tools</a></li>
         </ul>
       </div>
       <div class="footer-col">

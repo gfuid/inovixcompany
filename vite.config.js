@@ -12,8 +12,16 @@ function getBlogSlugs() {
     .map(dirent => dirent.name);
 }
 
+function getToolSlugs() {
+  const toolsDir = path.resolve(__dirname, "tools");
+  if (!fs.existsSync(toolsDir)) return [];
+  return fs.readdirSync(toolsDir, { withFileTypes: true })
+    .filter(dirent => dirent.isDirectory() && fs.existsSync(path.join(toolsDir, dirent.name, "index.html")))
+    .map(dirent => dirent.name);
+}
+
 function multiPageRewritePlugin() {
-  const routes = ['why-inovix', 'work', 'pricing', 'process', 'tools/youtube-downloader', 'tools', 'blog', 'faq', 'contact'];
+  const routes = ['why-inovix', 'work', 'pricing', 'process', ...getToolSlugs().map(s => `tools/${s}`), 'tools', 'blog', 'faq', 'contact'];
   const blogSlugs = getBlogSlugs();
 
   return {
@@ -48,11 +56,14 @@ function getRollupInputs() {
     pricing: path.resolve(__dirname, "pricing/index.html"),
     process: path.resolve(__dirname, "process/index.html"),
     tools: path.resolve(__dirname, "tools/index.html"),
-    youtubeDownloader: path.resolve(__dirname, "tools/youtube-downloader/index.html"),
     blog: path.resolve(__dirname, "blog/index.html"),
     faq: path.resolve(__dirname, "faq/index.html"),
     contact: path.resolve(__dirname, "contact/index.html"),
   };
+
+  getToolSlugs().forEach(slug => {
+    inputs['tool_' + slug.replace(/[^a-zA-Z0-9]/g, '_')] = path.resolve(__dirname, `tools/${slug}/index.html`);
+  });
 
   const blogSlugs = getBlogSlugs();
   blogSlugs.forEach(slug => {
