@@ -9,6 +9,8 @@
     { "source": "/tools", "destination": "/tools/index.html" },
     { "source": "/blog", "destination": "/blog/index.html" },
     { "source": "/blog/:slug", "destination": "/blog/:slug/index.html" },
+    { "source": "/services", "destination": "/services/index.html" },
+    { "source": "/services/:slug", "destination": "/services/:slug/index.html" },
     { "source": "/faq", "destination": "/faq/index.html" },
     { "source": "/contact", "destination": "/contact/index.html" }
   ]

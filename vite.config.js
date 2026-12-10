@@ -29,6 +29,11 @@ function multiPageRewritePlugin() {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const [pathname, search] = (req.url || '').split('?');
+        const svc = pathname.match(/^\/services(?:\/([a-z0-9-]+))?\/?$/);
+        if (svc) {
+          req.url = (svc[1] ? `/services/${svc[1]}/index.html` : '/services/index.html') + (search ? `?${search}` : '');
+          return next();
+        }
         for (const slug of blogSlugs) {
           if (pathname === `/blog/${slug}` || pathname === `/blog/${slug}/`) {
             req.url = `/blog/${slug}/index.html` + (search ? `?${search}` : '');

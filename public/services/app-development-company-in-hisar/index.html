@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>App Development Company in Hisar | Android, iOS &amp; Web Apps | Inovix</title>
+  <meta name="description" content="Planning an app for your business in Hisar? Inovix builds Android, iOS and web apps, booking and ordering apps, and custom business software. Clear quote, milestone payments. Talk on WhatsApp." />
+  <meta name="keywords" content="app development company in hisar, mobile app developer hisar, android app development hisar, app banane wali company hisar, software company in hisar" />
+  <link rel="icon" type="image/png" href="/ino.png" />
+  <link rel="canonical" href="https://www.inovix.co.in/services/app-development-company-in-hisar" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="App Development Company in Hisar | Android, iOS &amp; Web Apps | Inovix" />
+  <meta property="og:description" content="Planning an app for your business in Hisar? Inovix builds Android, iOS and web apps, booking and ordering apps, and custom business software. Clear quote, milestone payments. Talk on WhatsApp." />
+  <meta property="og:url" content="https://www.inovix.co.in/services/app-development-company-in-hisar" />
+  <meta property="og:image" content="https://www.inovix.co.in/ino.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #fafafa;
+      --muted: #a7a6a6;
+      --nav: #b6b5b5;
+      --pill: #ffffff;
+      --pill-ink: #050505;
+      --bg: #050505;
+      --surface: #0c0c0c;
+      --surface-border: rgba(255, 255, 255, 0.08);
+      --surface-hover: rgba(255, 255, 255, 0.04);
+      --accent-blue: #38bdf8;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Manrope', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Topbar */
+    .topbar-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 40px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(5, 5, 5, 0.85);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .brand-text { font-size: 17px; font-weight: 700; }
+    .brand-text .dot { color: #38bdf8; }
+
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a {
+      color: var(--nav);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover, .nav-links a.active { color: #fff; font-weight: 600; }
+    .badge-nav {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-left: 4px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--pill);
+      color: var(--pill-ink);
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .pill:hover { opacity: 0.92; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2); }
+
+    /* Article Container */
+    .article-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 110px 24px 80px;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .breadcrumbs a { color: var(--muted); text-decoration: none; }
+    .breadcrumbs a:hover { color: #fff; }
+    .breadcrumbs .sep { color: rgba(255, 255, 255, 0.2); }
+    .breadcrumbs .current { color: #38bdf8; font-weight: 600; }
+
+    .back-btn-row { margin-bottom: 24px; }
+    .back-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--nav);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .back-nav-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+
+    .article-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .blog-badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-radius: 6px;
+      padding: 4px 10px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .read-time-pill {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .article-title {
+      font-size: clamp(28px, 4.5vw, 42px);
+      font-weight: 800;
+      line-height: 1.25;
+      color: #fff;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .article-subtitle {
+      font-size: clamp(16px, 2.5vw, 19px);
+      color: #cbd5e1;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    /* Supportive Hero Image */
+    .article-hero-media {
+      margin: 28px 0 36px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0c0c0e;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+    .article-hero-media img {
+      width: 100%;
+      height: auto;
+      max-height: 440px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Author Card */
+    .author-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 40px;
+    }
+    .author-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #38bdf8;
+    }
+    .author-name { font-size: 14px; font-weight: 700; color: #fff; }
+    .author-role { font-size: 12px; color: var(--muted); }
+
+    /* Content Typography */
+    .article-content {
+      font-size: 16px;
+      color: #e2e8f0;
+      line-height: 1.8;
+    }
+    .article-sec { margin-bottom: 44px; }
+    .article-content h2 {
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 800;
+      color: #fff;
+      margin: 36px 0 16px;
+      letter-spacing: -0.01em;
+      border-left: 3px solid #38bdf8;
+      padding-left: 14px;
+    }
+    .article-content p { margin-bottom: 18px; }
+    .article-content strong { color: #fff; font-weight: 700; }
+    .article-ul, .article-ol {
+      margin: 18px 0 22px 24px;
+    }
+    .article-ul li, .article-ol li {
+      margin-bottom: 10px;
+      line-height: 1.7;
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .faq-section h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 24px;
+    }
+    .faq-list { display: flex; flex-direction: column; gap: 16px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 14px;
+      padding: 20px 24px;
+    }
+    .faq-q { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .faq-a { font-size: 14.5px; color: var(--muted); line-height: 1.6; }
+
+    /* WhatsApp CTA Banner */
+    .article-cta {
+      margin: 60px 0 40px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12) 0%, rgba(14, 165, 233, 0.04) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 24px;
+      padding: 44px 32px;
+      text-align: center;
+    }
+    .article-cta h3 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .article-cta p {
+      color: #cbd5e1;
+      font-size: 15px;
+      max-width: 580px;
+      margin: 0 auto 24px;
+    }
+
+    /* Footer */
+    .footer {
+      background: #030303;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 60px 24px 30px;
+      margin-top: 80px;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-brand h4 { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 12px; }
+    .footer-brand p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+    .footer-col h5 { font-size: 13px; font-weight: 700; text-transform: uppercase; color: #fff; margin-bottom: 16px; letter-spacing: 0.06em; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color 0.15s ease; }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      color: #64748b;
+      font-size: 12px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .topbar-wrap { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .footer-inner { grid-template-columns: 1fr; gap: 30px; }
+      .article-container { padding: 90px 18px 50px; }
+      .article-cta { padding: 32px 20px; }
+    }
+  
+  .quick-box{border:1px solid rgba(56,189,248,.3);background:rgba(56,189,248,.06);border-radius:16px;padding:20px 22px;margin:8px 0 36px}
+  .quick-box h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:#38bdf8;margin-bottom:10px}
+  .quick-box ul{list-style:none;display:grid;gap:8px}
+  .quick-box li{color:#e2e8f0;font-size:15px}
+  .quick-box strong{color:#fff}
+  .svc-sec{margin:0 0 40px}
+  .svc-sec h2{font-size:clamp(21px,3vw,26px);font-weight:800;color:#fff;margin-bottom:14px;letter-spacing:-.01em}
+  .svc-sec p{color:#cbd5e1;font-size:16.5px;margin-bottom:14px}
+  .svc-sec p a,.svc-sec li a{color:#38bdf8}
+  .svc-list{display:grid;gap:10px;padding-left:20px;color:#cbd5e1;font-size:16px}
+  .ind-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .ind-card{border:1px solid var(--surface-border);background:var(--surface);border-radius:14px;padding:16px 18px}
+  .ind-card h3{font-size:15.5px;color:#fff;margin-bottom:6px}
+  .ind-card p{font-size:14.5px;color:#a7a6a6;margin:0}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;counter-reset:s}
+  .step{border:1px solid var(--surface-border);border-radius:14px;padding:16px;background:var(--surface)}
+  .step b{display:block;color:#38bdf8;font-family:'JetBrains Mono',monospace;font-size:12px;margin-bottom:6px}
+  .step h3{font-size:15.5px;color:#fff;margin-bottom:4px}
+  .step p{font-size:14px;color:#a7a6a6;margin:0}
+  .link-cloud{display:flex;flex-wrap:wrap;gap:8px}
+  .link-cloud a{font-size:13.5px;color:#cbd5e1;text-decoration:none;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 12px}
+  .link-cloud a:hover{color:#fff;border-color:#38bdf8}
+  .svc-index h2{margin-top:36px}
+  .svc-index h3{font-size:15px;color:#a7a6a6;margin:18px 0 10px;text-transform:uppercase;letter-spacing:.06em}
+  @media (max-width:760px){.nav-links{display:none}.topbar-wrap{padding:14px 18px}}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Mobile App Development Company in Hisar","serviceType":"Mobile App Development","description":"Planning an app for your business in Hisar? Inovix builds Android, iOS and web apps, booking and ordering apps, and custom business software. Clear quote, milestone payments. Talk on WhatsApp.","areaServed":{"@type":"City","name":"Hisar"},"provider":{"@type":"ProfessionalService","name":"Inovix Technologies","url":"https://www.inovix.co.in","telephone":"+91 83079 67782","image":"https://www.inovix.co.in/ino.png","address":{"@type":"PostalAddress","addressLocality":"Panipat","addressRegion":"Haryana","addressCountry":"IN"}},"url":"https://www.inovix.co.in/services/app-development-company-in-hisar"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.inovix.co.in/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://www.inovix.co.in/services"},{"@type":"ListItem","position":3,"name":"Mobile App Development in Hisar","item":"https://www.inovix.co.in/services/app-development-company-in-hisar"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does app development cost in Hisar?","acceptedAnswer":{"@type":"Answer","text":"It depends on features. A simple app with login, a few screens and an admin panel costs far less than a marketplace with payments and live tracking. Custom software with us starts from ₹49,999. We give a fixed written quote after a scope call."}},{"@type":"Question","name":"How long does it take to build an app?","acceptedAnswer":{"@type":"Answer","text":"A simple app usually takes 4 to 8 weeks. Bigger apps take 2 to 4 months. We split the work into milestones so you see progress every week or two."}},{"@type":"Question","name":"Do you work with businesses in Hisar?","acceptedAnswer":{"@type":"Answer","text":"Yes. We are based in Panipat and work with businesses across Haryana. Most work happens on WhatsApp and Google Meet, and an in-person meeting can be planned when needed."}},{"@type":"Question","name":"Android, iOS or both?","acceptedAnswer":{"@type":"Answer","text":"We usually build both from one codebase, which saves time and money. If most of your users are on Android, we can launch there first."}},{"@type":"Question","name":"Do I need an app or a website?","acceptedAnswer":{"@type":"Answer","text":"If customers use it rarely, a fast website or web app is often enough and much cheaper. An app makes sense for repeat use: orders, bookings, tracking, staff work. We will tell you honestly on the first call."}},{"@type":"Question","name":"Who owns the app code?","acceptedAnswer":{"@type":"Answer","text":"You do. The source code, Play Store and App Store accounts and server accounts are in your name."}}]}</script>
+</head>
+<body>
+  <header class="topbar-wrap">
+    <a href="/" class="brand-group" aria-label="Inovix Home">
+      <div class="brand-mark"><span>IX</span></div>
+      <span class="brand-text">Inovix<span class="dot">.</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="/why-inovix">Why Inovix</a>
+      <a href="/work">Work</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/services" class="active">Services</a>
+      <a href="/tools">Tools <span class="badge-nav">Free</span></a>
+      <a href="/blog">Blog</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <a href="https://wa.me/918307967782" class="pill" target="_blank" rel="noopener noreferrer"><span>WhatsApp Us</span></a>
+  </header>
+  <main class="article-container">
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span class="sep">/</span>
+      <a href="/services">Services</a><span class="sep">/</span>
+      <span class="current">Mobile App Development in Hisar</span>
+    </nav>
+    <div class="article-meta-row">
+      <span class="blog-badge">Mobile App Development • Haryana</span>
+      <span class="read-time-pill">Updated 2026-12-10</span>
+    </div>
+    <h1 class="article-title">Mobile App Development Company in Hisar</h1>
+    <div class="article-subtitle">Mobile App Development for factories and industrial units and other businesses in Hisar, by Inovix, a small tech team from Panipat, Haryana. Talk directly on WhatsApp.</div>
+
+    <div class="quick-box">
+      <h2>In short</h2>
+      <ul>
+        <li><strong>What:</strong> Android and iOS apps from one codebase (React Native / Flutter); Web apps and admin panels that work in any browser; Login, OTP, payments, notifications and maps when needed.</li>
+        <li><strong>Where:</strong> Hisar, Haryana.</li>
+        <li><strong>Price:</strong> fixed quote after a scope call; custom software from ₹49,999.</li>
+        <li><strong>Start:</strong> WhatsApp or call <a href="https://wa.me/918307967782?text=Hi%20Inovix%2C%20I%20am%20from%20Hisar%20and%20want%20to%20discuss%20mobile%20app%20development%20for%20my%20business." style="color:#38bdf8">+91 83079 67782</a>.</li>
+      </ul>
+    </div>
+
+    <section class="svc-sec">
+      <h2>Mobile App Development for Hisar businesses: what it can do for you</h2>
+      <p>From customer apps to staff and field apps, Inovix builds software that fits how factories and industrial units and other businesses in Hisar actually work. You get a clear scope, a fixed quote and payments split by milestones.</p>
+      <p>Hisar is known for steel and stainless-steel units, an agricultural university and a large trade market. Many owners in Hisar manage orders and staff through calls and diaries. A simple app gives you the same information on your phone, live. We are based in Panipat, so we understand how businesses in Haryana work and talk to customers.</p>
+    </section>
+
+    <section class="svc-sec">
+      <h2>Ideas for Hisar's main industries</h2>
+      <div class="ind-grid">
+        <div class="ind-card"><h3>Factories and industrial units</h3><p>Production, inventory and dispatch software so owners can see daily output and stock on their phone.</p></div>
+        <div class="ind-card"><h3>Agri, mandi, rice mill and dairy businesses</h3><p>Purchase, stock and billing software for mandi traders, mills and dairies.</p></div>
+        <div class="ind-card"><h3>Schools, coaching and training institutes</h3><p>Student app for attendance, homework, test results and fee reminders.</p></div>
+        <div class="ind-card"><h3>Shops, showrooms and wholesale traders</h3><p>Billing, stock and customer loyalty app for shops and wholesalers.</p></div>
+      </div>
+    </section>
+
+    <section class="svc-sec">
+      <h2>What you get</h2>
+      <ul class="svc-list">
+        <li>Login, OTP, payments, notifications and maps when needed</li>
+        <li>Admin dashboard to manage users, orders and reports</li>
+        <li>Play Store and App Store publishing support</li>
+        <li>Source code and accounts handed over to you</li>
+        <li>Bug-fix support period after launch</li>
+        <li>Android and iOS apps from one codebase (React Native / Flutter)</li>
+        <li>Web apps and admin panels that work in any browser</li>
+      </ul>
+    </section>
+
+    <section class="svc-sec">
+      <h2>How we work</h2>
+      <div class="steps">
+        <div class="step"><b>STEP 1</b><h3>Scope call</h3><p>We list exactly what the app must do and what can wait for version 2.</p></div>
+        <div class="step"><b>STEP 2</b><h3>Screens and quote</h3><p>You get screen designs, a fixed quote and a milestone plan.</p></div>
+        <div class="step"><b>STEP 3</b><h3>Build in milestones</h3><p>You test working builds on your own phone after each milestone.</p></div>
+        <div class="step"><b>STEP 4</b><h3>Launch and support</h3><p>We publish the app, train your team and fix bugs in the support period.</p></div>
+      </div>
+    </section>
+
+    <section class="svc-sec">
+      <h2>Mobile App Development price in Hisar</h2>
+      <p>Apps are quoted after a short scope call, because a booking app and a multi-vendor marketplace are very different jobs. Custom software on our <a href="/pricing">pricing page</a> starts from ₹49,999. Big projects are paid in milestones, and running costs (server, SMS/OTP, store fees) are explained before you start.</p>
+    </section>
+
+    <section class="svc-sec">
+      <h2>Why businesses in Hisar work with Inovix</h2>
+      <ul class="svc-list">
+        <li>You talk directly to the people building your project, on WhatsApp, not to a sales middleman.</li>
+        <li>Clear written quote before work starts. No hidden charges.</li>
+        <li>You own your domain, code, content and accounts.</li>
+        <li>Honest advice: if you do not need something, we say so.</li>
+        <li>Our own work is public: the free tools on <a href="/tools">inovix.co.in/tools</a> and the UniCoach platform (unicoach.com).</li>
+      </ul>
+    </section>
+
+    <div class="faq-section">
+      <h3>Questions from Hisar businesses</h3>
+      <div class="faq-list">
+        <div class="faq-item"><div class="faq-q">How much does app development cost in Hisar?</div><div class="faq-a">It depends on features. A simple app with login, a few screens and an admin panel costs far less than a marketplace with payments and live tracking. Custom software with us starts from ₹49,999. We give a fixed written quote after a scope call.</div></div>
+        <div class="faq-item"><div class="faq-q">How long does it take to build an app?</div><div class="faq-a">A simple app usually takes 4 to 8 weeks. Bigger apps take 2 to 4 months. We split the work into milestones so you see progress every week or two.</div></div>
+        <div class="faq-item"><div class="faq-q">Do you work with businesses in Hisar?</div><div class="faq-a">Yes. We are based in Panipat and work with businesses across Haryana. Most work happens on WhatsApp and Google Meet, and an in-person meeting can be planned when needed.</div></div>
+        <div class="faq-item"><div class="faq-q">Android, iOS or both?</div><div class="faq-a">We usually build both from one codebase, which saves time and money. If most of your users are on Android, we can launch there first.</div></div>
+        <div class="faq-item"><div class="faq-q">Do I need an app or a website?</div><div class="faq-a">If customers use it rarely, a fast website or web app is often enough and much cheaper. An app makes sense for repeat use: orders, bookings, tracking, staff work. We will tell you honestly on the first call.</div></div>
+        <div class="faq-item"><div class="faq-q">Who owns the app code?</div><div class="faq-a">You do. The source code, Play Store and App Store accounts and server accounts are in your name.</div></div>
+      </div>
+    </div>
+
+    <section class="svc-sec" style="margin-top:40px">
+      <h2>Other services in Hisar</h2>
+      <div class="link-cloud">
+        <a href="/blog/website-design-development-company-hisar">Website Development in Hisar</a>
+        <a href="/services/digital-marketing-agency-in-hisar">Digital Marketing in Hisar</a>
+        <a href="/services/video-editing-services-in-hisar">Video Editing in Hisar</a>
+        <a href="/services/ai-video-automation-services-in-hisar">AI Video &amp; Automation in Hisar</a>
+      </div>
+      <h2 style="margin-top:28px">Mobile App Development near Hisar</h2>
+      <div class="link-cloud">
+        <a href="/services/app-development-company-in-bhiwani">Mobile App Development in Bhiwani</a>
+        <a href="/services/app-development-company-in-fatehabad">Mobile App Development in Fatehabad</a>
+        <a href="/services/app-development-company-in-jind">Mobile App Development in Jind</a>
+        <a href="/services/app-development-company-in-hansi">Mobile App Development in Hansi</a>
+        <a href="/services/app-development-company-in-sirsa">Mobile App Development in Sirsa</a>
+        <a href="/services#app">All locations</a>
+      </div>
+    </section>
+
+    <div class="article-cta">
+      <h3>Talk about mobile app development for your Hisar business</h3>
+      <p>Send a WhatsApp message with what you need. You get a clear reply and a written quote, with no pressure.</p>
+      <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+        <a href="https://wa.me/918307967782?text=Hi%20Inovix%2C%20I%20am%20from%20Hisar%20and%20want%20to%20discuss%20mobile%20app%20development%20for%20my%20business." target="_blank" rel="noopener noreferrer" class="pill" style="padding: 14px 34px; font-size: 15px;"><span>WhatsApp +91 83079 67782 ↗</span></a>
+        <a href="tel:+918307967782" class="back-nav-btn" style="padding: 12px 24px; font-size: 14px;">Call now</a>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h4>Inovix Technologies</h4>
+        <p>Websites, apps, digital marketing, video editing and AI automation for businesses in Haryana and across India.</p>
+        <p style="margin-top: 12px; color: #fff; font-size: 13px;">Panipat, Haryana • WhatsApp / Call: +91 83079 67782</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="/services#website">Website Development</a></li>
+          <li><a href="/services#app">App Development</a></li>
+          <li><a href="/services#marketing">Digital Marketing</a></li>
+          <li><a href="/services#video">Video Editing</a></li>
+          <li><a href="/services#aivideo">AI Video &amp; Automation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="/why-inovix">Why Inovix</a></li>
+          <li><a href="/work">Work</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/process">Process</a></li>
+          <li><a href="/tools">Free Online Tools</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Help</h5>
+        <ul>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Inovix Technologies. Panipat, Haryana.</span>
+      <span><a href="/services" style="color:inherit">All services and locations</a></span>
+    </div>
+  </footer>
+</body>
+</html>
