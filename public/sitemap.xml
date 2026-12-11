@@ -2912,4 +2912,10 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://www.inovix.co.in/blog/app-development-company-gurugram</loc>
+    <lastmod>2026-11-20</lastmod>
+    <priority>0.80</priority>
+  </url>
+
 </urlset>
