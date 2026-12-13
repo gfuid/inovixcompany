@@ -81,6 +81,8 @@
       text-rendering: geometricPrecision;
       overflow-x: hidden;
     }
+    /* Off-screen reveal animations (e.g. translateX) must not widen the page on phones */
+    .section-wrap { overflow-x: clip; }
 
     /* ==========================================================================
        HEADER & NAVIGATION
@@ -1995,6 +1997,7 @@
       <a href="/why-inovix">Why Inovix</a>
       <a href="/work">Work</a>
       <a href="/pricing">Pricing</a>
+      <a href="/services">Services</a>
       <a href="/process">Process</a>
       <a href="/tools">Tools <span class="badge-nav">Free</span></a>
       <a href="/blog">Blog</a>
@@ -2018,6 +2021,7 @@
       <li><a href="/why-inovix" class="mobile-link">Why Inovix</a></li>
       <li><a href="/work" class="mobile-link">Work (Live Builds)</a></li>
       <li><a href="/pricing" class="mobile-link">Transparent Pricing</a></li>
+      <li><a href="/services" class="mobile-link">Services by City</a></li>
       <li><a href="/process" class="mobile-link">Our Process</a></li>
       <li><a href="/tools" class="mobile-link">Free Utility Tools</a></li>
       <li><a href="/blog" class="mobile-link">Engineering Blog</a></li>
@@ -3065,6 +3069,7 @@
           <li><a href="/why-inovix">Why Inovix</a></li>
           <li><a href="/work">Live Builds</a></li>
           <li><a href="/pricing">Pricing Plans</a></li>
+          <li><a href="/services">Services by City</a></li>
           <li><a href="/process">4-Step Process</a></li>
           <li><a href="/tools">Free Online Tools</a></li>
         </ul>
