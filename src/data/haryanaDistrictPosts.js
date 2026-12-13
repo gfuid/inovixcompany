@@ -183,7 +183,7 @@ Delivery in 7 days with zero recurring platform maintenance traps.`
     heroImage: "/blog/inovix-500-rs-website-plan.jpg",
     defaultService: "Website Design & Development",
     seoKeywords: "website design company in panipat, best web development company panipat, website designer panipat haryana, textile exporter website panipat, ecommerce website panipat, local website maker panipat",
-    metaDescription: "Inovix is Panipat's leading website design and web development company. Located in Panipat, Haryana. Get custom sub-second websites, e-commerce stores, and high-converting WhatsApp lead funnels.",
+    metaDescription: "Website design and development company based in Panipat, Haryana. Fast websites for textile exporters, shops and clinics with WhatsApp enquiry buttons, from ₹4,999. Free demo.",
     summary: "From Sector 25 and Industrial Area to Model Town and Sanoli Road, Panipat is the undisputed global hub for blankets, handloom rugs, curtains, and recycled yarns. Inovix is headquartered right here in Panipat, giving local manufacturers and retailers direct access to modern, high-speed website engineering without paying inflated Delhi agency rates.",
     tableOfContents: [
       { id: "local-advantage", title: "1. The Panipat Advantage: Local Presence & World-Class Tech" },
@@ -329,14 +329,14 @@ A fast, beautifully engineered website establishes immediate corporate credibili
     heroImage: "/blog/inovix-500-rs-website-plan.jpg",
     defaultService: "Website Design & Development",
     seoKeywords: "website design company in sonipat, web development company sonipat, website designer sonipat haryana, kundli industrial area web design, murthal restaurant website sonipat, best website maker sonipat",
-    metaDescription: "Best website design and web development company in Sonipat. High-speed websites, industrial B2B portals, and local SEO for Kundli, Rai, Murthal, and Sonipat city.",
+    metaDescription: "Website design and development in Sonipat, Kundli, Rai and Murthal. Fast mobile websites with WhatsApp enquiry buttons, from ₹4,999. Free demo on WhatsApp: +91 83079 67782.",
     summary: "Bordering Delhi-NCR, Sonipat is one of Haryana's most dynamic economic zones, spanning the Kundli Industrial Area, Rai Food Park, Rajiv Gandhi Education City, and world-famous Murthal hospitality corridor. Inovix delivers ultra-fast, modern websites designed to capture lucrative Delhi-NCR overflow and national B2B buyers.",
     tableOfContents: [
       { id: "sonipat-ncr", title: "1. The Delhi-NCR Advantage: Why Sonipat Businesses Need High-End Tech" },
       { id: "kundli-rai-b2b", title: "2. Industrial & Food Processing Websites for Kundli & Rai" },
       { id: "murthal-hospitality", title: "3. Digital Portals for Murthal Dhabas, Resorts & Colleges" },
       { id: "sonipat-pricing", title: "4. Cost-Effective Web Packages for Sonipat MSMEs" },
-      { id: "inovix-edge-sonipat", title: "5. Partner with Inovix for Guaranteed Results" },
+      { id: "inovix-edge-sonipat", title: "5. Work Directly with the Inovix Team" },
     ],
     sections: [
       {
@@ -352,7 +352,9 @@ When a prospective corporate client in Delhi or Gurugram evaluates your company,
         content: `For factories producing stainless steel utensils, automotive wiring, packaged food, or cold-chain logistics in Kundli and Rai:
 - Display your technical machinery, processing capacities, and ISO/FSSAI credentials.
 - Enable instant bulk price requests on WhatsApp with one click.
-- Fast global loading for institutional procurement officers.`
+- Fast global loading for institutional procurement officers.
+
+Running a unit in Kundli? Read our website design guide for Kundli businesses on the Inovix blog for catalogue and enquiry website ideas.`
       },
       {
         id: "murthal-hospitality",
@@ -362,11 +364,11 @@ When a prospective corporate client in Delhi or Gurugram evaluates your company,
       {
         id: "sonipat-pricing",
         heading: "4. Cost-Effective Web Packages for Sonipat MSMEs",
-        content: `Instead of paying ₹40,000+ to Delhi agencies, Inovix delivers modern custom sites starting from **₹7,999 to ₹22,000** with sub-second load times and lifetime code ownership.`
+        content: `Inovix builds modern business websites starting from **₹4,999**, with bigger custom builds at ₹19,999 and ₹49,999+, with sub-second load times and lifetime code ownership.`
       },
       {
         id: "inovix-edge-sonipat",
-        heading: "5. Partner with Inovix for Guaranteed Results",
+        heading: "5. Work Directly with the Inovix Team",
         content: `Work directly with Founder **Sagar Punia** to build a modern web platform that drives real inquiries for your business in Sonipat.`
       }
     ],
@@ -1336,7 +1338,7 @@ Having a professional, fast website allows local agro-manufacturers and retailer
     heroImage: "/blog/inovix-500-rs-website-plan.jpg",
     defaultService: "Website Design & Development",
     seoKeywords: "website design company in nuh, web development company mewat, transport logistics website nuh, website designer nuh haryana, business web design nuh mewat",
-    metaDescription: "Best website design company in Nuh & Mewat. Modern websites for transport logistics, fleet operators, brick kilns, and businesses along the Delhi-Mumbai Expressway.",
+    metaDescription: "Website design in Nuh & Mewat for transporters, fleet owners, brick kilns and highway businesses. Mobile websites with WhatsApp enquiry buttons from ₹4,999. Free demo on WhatsApp.",
     summary: "With the inauguration of the world-class Delhi-Mumbai Expressway passing directly through Nuh, the district is transforming into a strategic national freight and transport corridor. Inovix builds modern web platforms that help Nuh logistics fleets, mineral suppliers, and local businesses capture high-value transport and supply contracts.",
     tableOfContents: [
       { id: "nuh-expressway", title: "1. The Delhi-Mumbai Expressway Economic Corridor" },
