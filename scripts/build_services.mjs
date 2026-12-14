@@ -434,3 +434,6 @@ sm = sm.replace('</urlset>', `${entries}\n</urlset>`);
 fs.writeFileSync(smPath, sm);
 
 console.log(`Built ${urls.length - 1} service pages + index in public/services; sitemap updated.`);
+
+// Add the floating WhatsApp button to every page (incl. the ones just written).
+await (await import('./wa_float.mjs')).injectAll();

@@ -465,7 +465,7 @@ if (!src.includes('id="studioPageLink"')) {
 if (!src.includes('id="toolPageIndex"')) {
   src = src.replace(
     /(\s*<!-- Custom Tool Banner -->)/,
-    `\n\n    <!-- Tool page index -->\n    <div id="toolPageIndex" style="margin: 40px 0 8px;">\n      <h2 style="font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 14px;">All free tools</h2>\n      <div style="display: flex; flex-wrap: wrap; gap: 10px;">\n${TOOLS.map(t => `        <a href="/tools/${t.slug}" class="tool-tab-btn" style="text-decoration: none;">${t.emoji} ${esc(t.name)}</a>`).join('\n')}\n        <a href="/tools/youtube-downloader" class="tool-tab-btn" style="text-decoration: none;">▶️ YouTube Downloader</a>\n      </div>\n    </div>$1`
+    `\n\n    <!-- Tool page index -->\n    <div id="toolPageIndex" style="margin: 40px 0 8px;">\n      <h2 style="font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 14px;">All free tools</h2>\n      <div style="display: flex; flex-wrap: wrap; gap: 10px;">\n${TOOLS.map(t => `        <a href="/tools/${t.slug}" class="tool-tab-btn" style="text-decoration: none;">${t.emoji} ${esc(t.name)}</a>`).join('\n')}\n        <a href="/tools/website-audit" class="tool-tab-btn" style="text-decoration: none;">🔍 Free Website Audit</a>\n        <a href="/tools/gst-invoice-generator" class="tool-tab-btn" style="text-decoration: none;">🧾 GST Invoice &amp; Quotation Maker</a>\n        <a href="/tools/website-cost-calculator" class="tool-tab-btn" style="text-decoration: none;">💰 Website &amp; App Cost Calculator</a>\n      </div>\n    </div>$1`
   );
 }
 src = src
@@ -488,3 +488,6 @@ if (toAdd.length) {
   fs.writeFileSync(smPath, sm);
 }
 console.log(`sitemap: added ${toAdd.length} tool URLs`);
+
+// Add the floating WhatsApp button to every page (incl. the ones just written).
+await (await import('./wa_float.mjs')).injectAll();

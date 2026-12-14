@@ -489,3 +489,6 @@ write('public/sitemap.xml', sitemap);
 console.log(`sitemap urls added: ${added}`);
 
 if (posts.length) write('new-blog-urls.txt', posts.map((p) => `${SITE}/blog/${p.slug}`).join('\n') + '\n');
+
+// Add the floating WhatsApp button to every page (incl. the ones just written).
+await (await import('./wa_float.mjs')).injectAll();

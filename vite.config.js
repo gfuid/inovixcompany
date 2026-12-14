@@ -29,6 +29,16 @@ function multiPageRewritePlugin() {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const [pathname, search] = (req.url || '').split('?');
+        if (pathname === '/api/audit') {
+          // Run the Vercel function locally in dev.
+          import('./api/audit.js').then(({ default: handler }) => {
+            req.query = Object.fromEntries(new URLSearchParams(search || ''));
+            res.status = (c) => { res.statusCode = c; return res; };
+            res.json = (o) => { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(o)); };
+            return handler(req, res);
+          }).catch(next);
+          return;
+        }
         const svc = pathname.match(/^\/services(?:\/([a-z0-9-]+))?\/?$/);
         if (svc) {
           req.url = (svc[1] ? `/services/${svc[1]}/index.html` : '/services/index.html') + (search ? `?${search}` : '');

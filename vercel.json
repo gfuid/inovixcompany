@@ -1,5 +1,8 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/tools/youtube-downloader", "destination": "/tools", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/why-inovix", "destination": "/why-inovix/index.html" },
     { "source": "/work", "destination": "/work/index.html" },

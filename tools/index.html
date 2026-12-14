@@ -604,7 +604,6 @@
 
       <!-- Quick Switcher Pills -->
       <div class="tool-switcher-scroll">
-        <a href="/tools/youtube-downloader" class="tool-tab-btn" style="background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.35); text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">▶️ YouTube Downloader <span style="font-size: 9px; padding: 2px 6px; border-radius: 99px; background: #ef4444; color: #fff; font-weight: 800;">HOT</span></a>
         <button class="tool-tab-btn active" onclick="selectTool('wa')">💬 WhatsApp Link</button>
         <button class="tool-tab-btn" onclick="selectTool('compressor')">🖼️ Image Compressor</button>
         <button class="tool-tab-btn" onclick="selectTool('qr')">📱 QR Studio &amp; UPI</button>
@@ -938,17 +937,31 @@ We engineer **sub-50ms web applications** and custom factory CRMs.
 
     <!-- Free Tools Grid -->
     <div class="tools-grid" id="toolsGrid">
-      
-      <!-- 0: YouTube Video & Audio Downloader -->
-      <div class="tool-item" data-tcat="media" style="border-color: rgba(239, 68, 68, 0.35); background: linear-gradient(180deg, rgba(239, 68, 68, 0.05) 0%, rgba(12, 12, 12, 1) 100%);">
+
+      <!-- Business tools (own pages) -->
+      <div class="tool-item" data-tcat="business" style="border-color: rgba(56, 189, 248, 0.35);">
         <div>
-          <span class="tool-badge" style="color: #f87171; background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.3);">🔥 NEW &amp; POPULAR • 1080p &amp; MP3</span>
-          <h2 class="tool-name">YouTube Video &amp; Audio Downloader</h2>
-          <p class="tool-meta">Save YouTube videos and Shorts in 1080p Full HD, 720p, or extract 320 kbps high-definition MP3 audio. 100% Free and unlimited.</p>
+          <span class="tool-badge">New • For business owners</span>
+          <h2 class="tool-name">Free Website Audit</h2>
+          <p class="tool-meta">Enter your website link and get a score out of 100 with Google, mobile, speed and WhatsApp-enquiry checks, plus simple fixes.</p>
         </div>
-        <a href="/tools/youtube-downloader" class="tool-cta-btn" style="background: rgba(239, 68, 68, 0.15); color: #f87171; border-color: rgba(239, 68, 68, 0.3);">
-          <span>Launch YouTube Downloader</span> <span>↗</span>
-        </a>
+        <a href="/tools/website-audit" class="tool-cta-btn"><span>Check my website</span> <span>↗</span></a>
+      </div>
+      <div class="tool-item" data-tcat="business" style="border-color: rgba(56, 189, 248, 0.35);">
+        <div>
+          <span class="tool-badge">New • PDF</span>
+          <h2 class="tool-name">GST Invoice &amp; Quotation Maker</h2>
+          <p class="tool-meta">Make a GST tax invoice, quotation, proforma or estimate with CGST/SGST or IGST, amount in words and your logo. Download as PDF.</p>
+        </div>
+        <a href="/tools/gst-invoice-generator" class="tool-cta-btn"><span>Make an invoice</span> <span>↗</span></a>
+      </div>
+      <div class="tool-item" data-tcat="business" style="border-color: rgba(56, 189, 248, 0.35);">
+        <div>
+          <span class="tool-badge">New • 5 questions</span>
+          <h2 class="tool-name">Website &amp; App Cost Calculator</h2>
+          <p class="tool-meta">Answer five quick questions to see which plan fits your website, store, app or software and what it starts at.</p>
+        </div>
+        <a href="/tools/website-cost-calculator" class="tool-cta-btn"><span>Check the price</span> <span>↗</span></a>
       </div>
 
       <!-- 1: Smart Image Compressor -->
@@ -1101,6 +1114,9 @@ We engineer **sub-50ms web applications** and custom factory CRMs.
     <div id="toolPageIndex" style="margin: 40px 0 8px;">
       <h2 style="font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 14px;">All free tools</h2>
       <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="/tools/website-audit" class="tool-tab-btn" style="text-decoration: none;">🔍 Free Website Audit</a>
+        <a href="/tools/gst-invoice-generator" class="tool-tab-btn" style="text-decoration: none;">🧾 GST Invoice &amp; Quotation Maker</a>
+        <a href="/tools/website-cost-calculator" class="tool-tab-btn" style="text-decoration: none;">💰 Website &amp; App Cost Calculator</a>
         <a href="/tools/whatsapp-link-generator" class="tool-tab-btn" style="text-decoration: none;">💬 WhatsApp Link Generator</a>
         <a href="/tools/image-compressor" class="tool-tab-btn" style="text-decoration: none;">🖼️ Image Compressor</a>
         <a href="/tools/upi-qr-code-generator" class="tool-tab-btn" style="text-decoration: none;">📱 UPI QR Code Generator</a>
@@ -1112,7 +1128,6 @@ We engineer **sub-50ms web applications** and custom factory CRMs.
         <a href="/tools/color-contrast-checker" class="tool-tab-btn" style="text-decoration: none;">🎨 Color Contrast Checker</a>
         <a href="/tools/utm-builder" class="tool-tab-btn" style="text-decoration: none;">🎯 UTM Builder</a>
         <a href="/tools/markdown-to-html" class="tool-tab-btn" style="text-decoration: none;">📝 Markdown to HTML Converter</a>
-        <a href="/tools/youtube-downloader" class="tool-tab-btn" style="text-decoration: none;">▶️ YouTube Downloader</a>
       </div>
     </div>
 
@@ -1670,5 +1685,11 @@ We engineer **sub-50ms web applications** and custom factory CRMs.
 
   </script>
   <script src="/scripts/motion.js" defer></script>
+
+<!-- wa-float -->
+<a class="wa-float" href="https://wa.me/918307967782" target="_blank" rel="noopener noreferrer" aria-label="Chat with Inovix on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3.2 28.8l7.1-1.8c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.6C28.8 8.6 23.1 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.2 1.1 1.1-4.1-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.2 9.8 10 5.1 16 5.1s10.7 4.7 10.7 10.5S22 26.2 16 26.2zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>WhatsApp us</span></a>
+<style>.wa-float{position:fixed;right:18px;bottom:18px;z-index:9998;display:flex;align-items:center;gap:8px;background:#25d366;color:#05230f;font:800 14px/1 Manrope,system-ui,sans-serif;padding:12px 18px 12px 14px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.35);text-decoration:none;transition:transform .15s ease}.wa-float:hover{transform:translateY(-2px)}.wa-float svg{width:24px;height:24px;flex:none}@media (max-width:560px){.wa-float{right:14px;bottom:14px;padding:13px}.wa-float span{display:none}}@media print{.wa-float{display:none!important}}</style>
+<script>(function(){var t=(document.title||'').split('|')[0].trim();document.querySelectorAll('.wa-float').forEach(function(a){a.href='https://wa.me/918307967782?text='+encodeURIComponent('Hi Inovix, I am on your page "'+t+'" and have a question.');});})();</script>
+<!-- /wa-float -->
 </body>
 </html>
