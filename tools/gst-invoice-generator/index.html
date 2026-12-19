@@ -716,9 +716,11 @@
       </div></div>
       <div class="x-row" style="margin-top:20px">
         <button type="button" id="ivPdf" class="x-btn">⬇ Download PDF</button>
+        <button type="button" id="ivShare" class="x-btn ghost">🔗 Share link</button>
         <button type="button" id="ivNew" class="x-btn ghost">New document</button>
       </div>
-      <div class="x-note">In the print window choose <strong>Save as PDF</strong>. Everything runs in your browser; nothing is uploaded.</div>
+      <div class="x-note">In the print window choose <strong>Save as PDF</strong>. Or press <strong>Share link</strong> to send the invoice to your customer on WhatsApp. Everything runs in your browser.</div>
+      <div id="xShareBox"></div>
       <div id="ivDoc" class="iv-paper" aria-label="Invoice preview"></div>
     </div>
 
@@ -747,6 +749,8 @@
       <div class="related-tools">
         <a href="/tools/website-audit">🔍 Free Website Audit</a>
         <a href="/tools/website-cost-calculator">💰 Website &amp; App Cost Calculator</a>
+        <a href="/tools/rent-receipt-generator">🏠 Rent Receipt Generator</a>
+        <a href="/tools/salary-slip-generator">💼 Salary Slip Generator</a>
         <a href="/tools/whatsapp-link-generator">💬 WhatsApp Link Generator</a>
         <a href="/tools/gst-calculator">📊 GST Calculator</a>
         <a href="/tools/upi-qr-code-generator">📱 UPI QR Code Generator</a>
@@ -827,7 +831,53 @@
     
 
     // GST INVOICE GENERATOR
+
+    // SHARE LINKS (data lives only in the #fragment of the link; nothing is uploaded)
+    const XShare = (() => {
+      const b64u = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+      const unb64u = (s) => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const b = atob(s); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+      async function pack(obj) {
+        const bytes = new TextEncoder().encode(JSON.stringify(obj));
+        try { const buf = await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer(); return 'z' + b64u(new Uint8Array(buf)); }
+        catch (e) { return 'j' + b64u(bytes); }
+      }
+      async function unpack(s) {
+        const bytes = unb64u(s.slice(1));
+        if (s[0] === 'z') return JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text());
+        return JSON.parse(new TextDecoder().decode(bytes));
+      }
+      function formState(skip) { const o = {}; document.querySelectorAll('#liveWorkspace input[id], #liveWorkspace select[id], #liveWorkspace textarea[id]').forEach(el => { if (el.type === 'file' || (skip && skip.includes(el.id))) return; o[el.id] = el.type === 'checkbox' ? el.checked : el.value; }); return o; }
+      function applyForm(o) { Object.entries(o || {}).forEach(([k, v]) => { const el = document.getElementById(k); if (!el || el.type === 'file') return; if (el.type === 'checkbox') el.checked = !!v; else el.value = v; }); }
+      async function share(state, text) {
+        const url = location.origin + location.pathname + '#v=' + await pack(state);
+        const box = document.getElementById('xShareBox');
+        const wa = 'https://wa.me/?text=' + encodeURIComponent(text + '\n' + url);
+        if (box) {
+          box.innerHTML = '<div class="x-card"><h3>Share link ready</h3><input id="xLink" class="tool-input" style="width:100%" readonly><div class="x-row" style="margin-top:10px"><a class="x-btn wa" target="_blank" rel="noopener" href="' + wa.replace(/"/g, '&quot;') + '">Send on WhatsApp</a><button type="button" class="x-btn ghost" id="xCopy">Copy link</button></div><div class="x-note">The details travel inside the link itself and are not stored on our server. Anyone you send the link to can see them.</div></div>';
+          document.getElementById('xLink').value = url;
+          document.getElementById('xLink').onclick = e => e.target.select();
+          document.getElementById('xCopy').onclick = async () => { try { await navigator.clipboard.writeText(url); document.getElementById('xCopy').textContent = 'Copied ✓'; } catch (e) { document.getElementById('xLink').select(); } };
+          box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        return url;
+      }
+      async function loadShared() {
+        const m = location.hash.match(/^#v=([A-Za-z0-9_-]+)$/);
+        if (!m) return null;
+        try { return await unpack(m[1]); } catch (e) { return null; }
+      }
+      function banner(what, path) {
+        const w = document.getElementById('liveWorkspace');
+        const d = document.createElement('div');
+        d.className = 'x-card'; d.style.cssText = 'margin:0 0 18px;border-color:rgba(37,211,102,.4);background:rgba(37,211,102,.07)';
+        d.innerHTML = '<h3>📩 A ' + what + ' was shared with you</h3><div style="color:#cbd5e1;font-size:14px">Scroll down to see it or press Download PDF. <a style="color:#38bdf8" href="' + path + '">Make your own free ' + what + ' →</a></div>';
+        w.insertBefore(d, w.firstChild.nextSibling);
+      }
+      return { share, loadShared, formState, applyForm, banner };
+    })();
+
     const byId = id => document.getElementById(id);
+    let viewingShared = false;
     const escH = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     const money = n => '₹' + (Math.round(n * 100) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const RATES = [0, 0.25, 3, 5, 12, 18, 28, 40];
@@ -909,7 +959,7 @@
       let pc = byId('ivPrint');
       if (!pc) { pc = document.createElement('div'); pc.id = 'ivPrint'; pc.className = 'iv-paper'; document.body.appendChild(pc); }
       pc.innerHTML = byId('ivDoc').innerHTML;
-      document.querySelectorAll('[data-keep]').forEach(el => store.set(el.id, el.value));
+      if (!viewingShared) document.querySelectorAll('[data-keep]').forEach(el => store.set(el.id, el.value));
     }
     document.querySelectorAll('[data-keep]').forEach(el => { const v = store.get(el.id); if (v) el.value = v; });
     logo = store.get('logo') || '';
@@ -929,7 +979,22 @@
     byId('ivType').addEventListener('change', () => { const p = { 'Tax Invoice': 'INV', 'Quotation': 'QT', 'Proforma Invoice': 'PI', 'Estimate': 'EST', 'Bill of Supply': 'BOS' }[byId('ivType').value]; byId('ivNo').value = byId('ivNo').value.replace(/^[A-Z]+(?=-)/, p); render(); });
     byId('ivPdf').onclick = () => { render(); store.set('lastNo', byId('ivNo').value); window.print(); };
     byId('ivNew').onclick = () => { ['bName', 'bGst', 'bPhone', 'bAddr'].forEach(id => byId(id).value = ''); byId('ivRows').innerHTML = ''; addRow(); const m = byId('ivNo').value.match(/^(.*?)(\d+)$/); if (m) byId('ivNo').value = m[1] + String(parseInt(m[2], 10) + 1).padStart(m[2].length, '0'); render(); };
+    byId('ivShare').onclick = () => {
+      render();
+      const st = { f: XShare.formState(), rows: items().map(({ desc, hsn, qty, rate, gst }) => ({ desc, hsn, qty, rate, gst })) };
+      XShare.share(st, byId('ivType').value + ' ' + byId('ivNo').value + ' from ' + (byId('sName').value.trim() || 'us') + ':');
+    };
     render();
+    XShare.loadShared().then(s => {
+      if (!s || !s.f) return;
+      viewingShared = true; logo = '';
+      XShare.applyForm(s.f);
+      byId('ivRows').innerHTML = '';
+      (s.rows && s.rows.length ? s.rows : [{}]).forEach(r => addRow(r));
+      render();
+      XShare.banner((s.f.ivType || 'invoice').toLowerCase(), '/tools/gst-invoice-generator');
+      setTimeout(() => byId('ivDoc').scrollIntoView({ behavior: 'smooth' }), 300);
+    });
 
   </script>
   <script src="/scripts/motion.js" defer></script>

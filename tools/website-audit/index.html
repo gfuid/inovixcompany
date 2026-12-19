@@ -696,6 +696,8 @@
       <div class="related-tools">
         <a href="/tools/gst-invoice-generator">🧾 GST Invoice &amp; Quotation Maker</a>
         <a href="/tools/website-cost-calculator">💰 Website &amp; App Cost Calculator</a>
+        <a href="/tools/rent-receipt-generator">🏠 Rent Receipt Generator</a>
+        <a href="/tools/salary-slip-generator">💼 Salary Slip Generator</a>
         <a href="/tools/whatsapp-link-generator">💬 WhatsApp Link Generator</a>
         <a href="/tools/gst-calculator">📊 GST Calculator</a>
         <a href="/tools/upi-qr-code-generator">📱 UPI QR Code Generator</a>
@@ -827,6 +829,10 @@
         j.checks.forEach(c => (groups[c.group] = groups[c.group] || []).push(c));
         const bad = j.checks.filter(c => c.status === 'fail').map(c => c.title).slice(0, 3).join(', ');
         let html = '<div class="au-score"><div class="au-ring" style="--p:' + j.score + ';--c:' + col + '"><span>' + j.score + '</span></div><div><div style="color:#fff;font-size:18px;font-weight:800">Website score: ' + j.score + '/100</div><div class="x-note" style="margin-top:4px">' + escH(j.url) + '</div><div style="color:#cbd5e1;margin-top:8px;max-width:520px">' + verdict + '</div></div></div>';
+        const reportUrl = location.origin + '/tools/website-audit?url=' + encodeURIComponent(j.url);
+        const shareTxt = 'My website ' + j.url + ' scored ' + j.score + '/100 on the free website audit. Check yours:';
+        html += '<div class="x-row" style="margin-top:14px"><a class="x-btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(shareTxt + '\n' + reportUrl) + '">📤 Share report on WhatsApp</a><button type="button" class="x-btn ghost" id="auCopy">🔗 Copy report link</button></div>';
+        setTimeout(() => { const b = document.getElementById('auCopy'); if (b) b.onclick = async () => { try { await navigator.clipboard.writeText(reportUrl); b.textContent = 'Copied ✓'; } catch (e) { prompt('Copy this link', reportUrl); } }; }, 0);
         html += '<div class="x-wa-box"><p><strong>Want these fixed?</strong> Send this report to Inovix on WhatsApp. We will tell you honestly what is worth fixing and what it costs.</p><a class="x-btn wa" target="_blank" rel="noopener" href="' + waLink(j.url, j.score, bad) + '">Send report on WhatsApp</a></div>';
         Object.entries(groups).forEach(([g, list]) => {
           list.sort((a, b) => ({ fail: 0, warn: 1, pass: 2 }[a.status] - { fail: 0, warn: 1, pass: 2 }[b.status]));

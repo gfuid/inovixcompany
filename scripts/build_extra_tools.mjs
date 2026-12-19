@@ -7,6 +7,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { docTools } from './extra_tools_docs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://www.inovix.co.in';
@@ -18,6 +19,8 @@ const RELATED = [
   ['website-audit', '🔍 Free Website Audit'],
   ['gst-invoice-generator', '🧾 GST Invoice & Quotation Maker'],
   ['website-cost-calculator', '💰 Website & App Cost Calculator'],
+  ['rent-receipt-generator', '🏠 Rent Receipt Generator'],
+  ['salary-slip-generator', '💼 Salary Slip Generator'],
   ['whatsapp-link-generator', '💬 WhatsApp Link Generator'],
   ['gst-calculator', '📊 GST Calculator'],
   ['upi-qr-code-generator', '📱 UPI QR Code Generator'],
@@ -39,6 +42,91 @@ const SHARED_CSS = `
     .x-wa-box{margin-top:22px;border:1px solid rgba(37,211,102,.35);background:rgba(37,211,102,.07);border-radius:16px;padding:20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
     .x-wa-box p{color:#d1fae5;font-size:15px;margin:0;max-width:560px}
     @media (max-width:560px){.x-btn{width:100%}}
+`;
+
+// Share links: the document's data is packed into the link's #fragment (never sent to a server).
+const SHARE_JS = `
+    // SHARE LINKS (data lives only in the #fragment of the link; nothing is uploaded)
+    const XShare = (() => {
+      const b64u = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s).replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/, ''); };
+      const unb64u = (s) => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const b = atob(s); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+      async function pack(obj) {
+        const bytes = new TextEncoder().encode(JSON.stringify(obj));
+        try { const buf = await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer(); return 'z' + b64u(new Uint8Array(buf)); }
+        catch (e) { return 'j' + b64u(bytes); }
+      }
+      async function unpack(s) {
+        const bytes = unb64u(s.slice(1));
+        if (s[0] === 'z') return JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text());
+        return JSON.parse(new TextDecoder().decode(bytes));
+      }
+      function formState(skip) { const o = {}; document.querySelectorAll('#liveWorkspace input[id], #liveWorkspace select[id], #liveWorkspace textarea[id]').forEach(el => { if (el.type === 'file' || (skip && skip.includes(el.id))) return; o[el.id] = el.type === 'checkbox' ? el.checked : el.value; }); return o; }
+      function applyForm(o) { Object.entries(o || {}).forEach(([k, v]) => { const el = document.getElementById(k); if (!el || el.type === 'file') return; if (el.type === 'checkbox') el.checked = !!v; else el.value = v; }); }
+      async function share(state, text) {
+        const url = location.origin + location.pathname + '#v=' + await pack(state);
+        const box = document.getElementById('xShareBox');
+        const wa = 'https://wa.me/?text=' + encodeURIComponent(text + '\\n' + url);
+        if (box) {
+          box.innerHTML = '<div class="x-card"><h3>Share link ready</h3><input id="xLink" class="tool-input" style="width:100%" readonly><div class="x-row" style="margin-top:10px"><a class="x-btn wa" target="_blank" rel="noopener" href="' + wa.replace(/"/g, '&quot;') + '">Send on WhatsApp</a><button type="button" class="x-btn ghost" id="xCopy">Copy link</button></div><div class="x-note">The details travel inside the link itself and are not stored on our server. Anyone you send the link to can see them.</div></div>';
+          document.getElementById('xLink').value = url;
+          document.getElementById('xLink').onclick = e => e.target.select();
+          document.getElementById('xCopy').onclick = async () => { try { await navigator.clipboard.writeText(url); document.getElementById('xCopy').textContent = 'Copied ✓'; } catch (e) { document.getElementById('xLink').select(); } };
+          box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        return url;
+      }
+      async function loadShared() {
+        const m = location.hash.match(/^#v=([A-Za-z0-9_-]+)$/);
+        if (!m) return null;
+        try { return await unpack(m[1]); } catch (e) { return null; }
+      }
+      function banner(what, path) {
+        const w = document.getElementById('liveWorkspace');
+        const d = document.createElement('div');
+        d.className = 'x-card'; d.style.cssText = 'margin:0 0 18px;border-color:rgba(37,211,102,.4);background:rgba(37,211,102,.07)';
+        d.innerHTML = '<h3>📩 A ' + what + ' was shared with you</h3><div style="color:#cbd5e1;font-size:14px">Scroll down to see it or press Download PDF. <a style="color:#38bdf8" href="' + path + '">Make your own free ' + what + ' →</a></div>';
+        w.insertBefore(d, w.firstChild.nextSibling);
+      }
+      return { share, loadShared, formState, applyForm, banner };
+    })();
+`;
+
+// Generic white "paper" preview + print-only copy (#xPrint) used by the document tools.
+const PAPER_CSS = `
+    #xPrint{display:none}
+    .x-paper{background:#fff;color:#111;border-radius:12px;padding:28px;margin-top:22px;font-family:Manrope,system-ui,sans-serif;font-size:12.5px;line-height:1.45;overflow-x:auto}
+    .x-paper h2{font-size:19px;margin:0;color:#111;letter-spacing:.04em}
+    .x-paper table{width:100%;border-collapse:collapse;margin-top:10px}
+    .x-paper th,.x-paper td{border:1px solid #d4d4d8;padding:6px 8px;text-align:left;vertical-align:top}
+    .x-paper th{background:#f4f4f5;font-size:11px;text-transform:uppercase}
+    .x-paper .r{text-align:right}
+    .x-paper .muted{color:#555}
+    .x-paper .foot{margin-top:14px;font-size:10px;color:#888;text-align:center}
+    @media print{
+      @page{size:A4;margin:10mm}
+      html,body{background:#fff !important;margin:0 !important;padding:0 !important}
+      body>*:not(#xPrint){display:none !important}
+      #xPrint{display:block !important;margin:0 !important;padding:0 !important;border-radius:0 !important}
+    }`;
+
+// Indian number to words, shared by the document tools.
+const WORDS_JS = `
+    function words(num) {
+      const a = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+      const b = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+      const two = n => n < 20 ? a[n] : b[Math.floor(n / 10)] + (n % 10 ? ' ' + a[n % 10] : '');
+      const three = n => (n >= 100 ? a[Math.floor(n / 100)] + ' Hundred' + (n % 100 ? ' ' : '') : '') + (n % 100 ? two(n % 100) : '');
+      if (num === 0) return 'Zero';
+      let out = '', n = num;
+      const cr = Math.floor(n / 10000000); n %= 10000000;
+      const lk = Math.floor(n / 100000); n %= 100000;
+      const th = Math.floor(n / 1000); n %= 1000;
+      if (cr) out += words(cr) + ' Crore ';
+      if (lk) out += two(lk) + ' Lakh ';
+      if (th) out += two(th) + ' Thousand ';
+      if (n) out += three(n);
+      return out.trim();
+    }
 `;
 
 function page(t) {
@@ -195,6 +283,10 @@ const audit = {
         j.checks.forEach(c => (groups[c.group] = groups[c.group] || []).push(c));
         const bad = j.checks.filter(c => c.status === 'fail').map(c => c.title).slice(0, 3).join(', ');
         let html = '<div class="au-score"><div class="au-ring" style="--p:' + j.score + ';--c:' + col + '"><span>' + j.score + '</span></div><div><div style="color:#fff;font-size:18px;font-weight:800">Website score: ' + j.score + '/100</div><div class="x-note" style="margin-top:4px">' + escH(j.url) + '</div><div style="color:#cbd5e1;margin-top:8px;max-width:520px">' + verdict + '</div></div></div>';
+        const reportUrl = location.origin + '/tools/website-audit?url=' + encodeURIComponent(j.url);
+        const shareTxt = 'My website ' + j.url + ' scored ' + j.score + '/100 on the free website audit. Check yours:';
+        html += '<div class="x-row" style="margin-top:14px"><a class="x-btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(shareTxt + '\\n' + reportUrl) + '">📤 Share report on WhatsApp</a><button type="button" class="x-btn ghost" id="auCopy">🔗 Copy report link</button></div>';
+        setTimeout(() => { const b = document.getElementById('auCopy'); if (b) b.onclick = async () => { try { await navigator.clipboard.writeText(reportUrl); b.textContent = 'Copied ✓'; } catch (e) { prompt('Copy this link', reportUrl); } }; }, 0);
         html += '<div class="x-wa-box"><p><strong>Want these fixed?</strong> Send this report to Inovix on WhatsApp. We will tell you honestly what is worth fixing and what it costs.</p><a class="x-btn wa" target="_blank" rel="noopener" href="' + waLink(j.url, j.score, bad) + '">Send report on WhatsApp</a></div>';
         Object.entries(groups).forEach(([g, list]) => {
           list.sort((a, b) => ({ fail: 0, warn: 1, pass: 2 }[a.status] - { fail: 0, warn: 1, pass: 2 }[b.status]));
@@ -308,12 +400,16 @@ const invoice = {
       </div></div>
       <div class="x-row" style="margin-top:20px">
         <button type="button" id="ivPdf" class="x-btn">⬇ Download PDF</button>
+        <button type="button" id="ivShare" class="x-btn ghost">🔗 Share link</button>
         <button type="button" id="ivNew" class="x-btn ghost">New document</button>
       </div>
-      <div class="x-note">In the print window choose <strong>Save as PDF</strong>. Everything runs in your browser; nothing is uploaded.</div>
+      <div class="x-note">In the print window choose <strong>Save as PDF</strong>. Or press <strong>Share link</strong> to send the invoice to your customer on WhatsApp. Everything runs in your browser.</div>
+      <div id="xShareBox"></div>
       <div id="ivDoc" class="iv-paper" aria-label="Invoice preview"></div>`,
   js: `// GST INVOICE GENERATOR
+${SHARE_JS}
     const byId = id => document.getElementById(id);
+    let viewingShared = false;
     const escH = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     const money = n => '₹' + (Math.round(n * 100) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const RATES = [0, 0.25, 3, 5, 12, 18, 28, 40];
@@ -395,7 +491,7 @@ const invoice = {
       let pc = byId('ivPrint');
       if (!pc) { pc = document.createElement('div'); pc.id = 'ivPrint'; pc.className = 'iv-paper'; document.body.appendChild(pc); }
       pc.innerHTML = byId('ivDoc').innerHTML;
-      document.querySelectorAll('[data-keep]').forEach(el => store.set(el.id, el.value));
+      if (!viewingShared) document.querySelectorAll('[data-keep]').forEach(el => store.set(el.id, el.value));
     }
     document.querySelectorAll('[data-keep]').forEach(el => { const v = store.get(el.id); if (v) el.value = v; });
     logo = store.get('logo') || '';
@@ -415,7 +511,22 @@ const invoice = {
     byId('ivType').addEventListener('change', () => { const p = { 'Tax Invoice': 'INV', 'Quotation': 'QT', 'Proforma Invoice': 'PI', 'Estimate': 'EST', 'Bill of Supply': 'BOS' }[byId('ivType').value]; byId('ivNo').value = byId('ivNo').value.replace(/^[A-Z]+(?=-)/, p); render(); });
     byId('ivPdf').onclick = () => { render(); store.set('lastNo', byId('ivNo').value); window.print(); };
     byId('ivNew').onclick = () => { ['bName', 'bGst', 'bPhone', 'bAddr'].forEach(id => byId(id).value = ''); byId('ivRows').innerHTML = ''; addRow(); const m = byId('ivNo').value.match(/^(.*?)(\\d+)$/); if (m) byId('ivNo').value = m[1] + String(parseInt(m[2], 10) + 1).padStart(m[2].length, '0'); render(); };
+    byId('ivShare').onclick = () => {
+      render();
+      const st = { f: XShare.formState(), rows: items().map(({ desc, hsn, qty, rate, gst }) => ({ desc, hsn, qty, rate, gst })) };
+      XShare.share(st, byId('ivType').value + ' ' + byId('ivNo').value + ' from ' + (byId('sName').value.trim() || 'us') + ':');
+    };
     render();
+    XShare.loadShared().then(s => {
+      if (!s || !s.f) return;
+      viewingShared = true; logo = '';
+      XShare.applyForm(s.f);
+      byId('ivRows').innerHTML = '';
+      (s.rows && s.rows.length ? s.rows : [{}]).forEach(r => addRow(r));
+      render();
+      XShare.banner((s.f.ivType || 'invoice').toLowerCase(), '/tools/gst-invoice-generator');
+      setTimeout(() => byId('ivDoc').scrollIntoView({ behavior: 'smooth' }), 300);
+    });
 `,
   article: `      <h2>How to make a GST invoice</h2>
       <ol>
@@ -563,7 +674,9 @@ const calc = {
   ctaWa: 'Hi Inovix, I used your website cost calculator and want an exact quote.',
 };
 
-for (const t of [audit, invoice, calc]) {
+const [rent, salary] = docTools({ SHARE_JS, WORDS_JS, PAPER_CSS });
+
+for (const t of [audit, invoice, calc, rent, salary]) {
   const dir = path.join(ROOT, 'tools', t.slug);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), page(t));
@@ -575,7 +688,7 @@ for (const t of [audit, invoice, calc]) {
   const sm = path.join(ROOT, 'public', 'sitemap.xml');
   let x = fs.readFileSync(sm, 'utf8');
   const today = new Date().toISOString().slice(0, 10);
-  for (const t of [audit, invoice, calc]) {
+  for (const t of [audit, invoice, calc, rent, salary]) {
     const loc = `${SITE}/tools/${t.slug}`;
     if (!x.includes(`<loc>${loc}</loc>`)) x = x.replace('</urlset>', `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n</urlset>`);
   }
