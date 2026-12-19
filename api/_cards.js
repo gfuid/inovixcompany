@@ -14,7 +14,8 @@ export const notConfigured = usingMemory && !!process.env.VERCEL;
 async function sb(path, opts = {}) {
   const r = await fetch(`${URL_}/rest/v1/${path}`, {
     ...opts,
-    headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json', ...(opts.headers || {}) },
+    // New Supabase secret keys (sb_secret_...) are not JWTs: send them only as apikey. Legacy service_role JWTs also go in Authorization.
+    headers: { apikey: KEY, ...(KEY.startsWith('sb_') ? {} : { Authorization: `Bearer ${KEY}` }), 'Content-Type': 'application/json', ...(opts.headers || {}) },
   });
   const text = await r.text();
   return { ok: r.ok, status: r.status, body: text ? JSON.parse(text) : null };
