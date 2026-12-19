@@ -29,10 +29,14 @@ function multiPageRewritePlugin() {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const [pathname, search] = (req.url || '').split('?');
-        if (pathname === '/api/audit') {
-          // Run the Vercel function locally in dev.
-          import('./api/audit.js').then(({ default: handler }) => {
-            req.query = Object.fromEntries(new URLSearchParams(search || ''));
+        // Run the Vercel functions in /api locally in dev (/api/<name> -> ./api/<name>.js).
+        let apiName = (pathname.match(/^\/api\/([a-z0-9-]+)$/) || [])[1];
+        let query = Object.fromEntries(new URLSearchParams(search || ''));
+        const card = pathname.match(/^\/card\/([a-z0-9-]+)\/?$/);
+        if (card) { apiName = 'card-page'; query = { ...query, slug: card[1] }; }
+        if (apiName && fs.existsSync(path.resolve(__dirname, `api/${apiName}.js`))) {
+          import(`./api/${apiName}.js`).then(({ default: handler }) => {
+            req.query = query;
             res.status = (c) => { res.statusCode = c; return res; };
             res.json = (o) => { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(o)); };
             return handler(req, res);

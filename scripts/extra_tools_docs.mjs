@@ -230,5 +230,144 @@ ${SHARE_JS}${WORDS_JS}
     ctaWa: 'Hi Inovix, I used your free salary slip generator and want to discuss payroll / HR software.',
   };
 
-  return [rent, salary];
+  const F = (id, label, attrs = '', span = false) => `        <div class="tool-field"${span ? ' style="grid-column:1/-1"' : ''}><label class="tool-label" for="${id}">${label}</label><input id="${id}" class="tool-input" ${attrs} /></div>`;
+
+  const card = {
+    slug: 'digital-visiting-card', name: 'Digital Visiting Card Maker', emoji: '📇', category: 'BusinessApplication',
+    title: 'Free Digital Visiting Card Maker – Business Card Link for WhatsApp | Inovix',
+    ogTitle: 'Make a free digital visiting card for your business',
+    desc: 'Create a free digital visiting card with your own link: call, WhatsApp, Google Maps, save-contact, UPI pay and services. Share it on WhatsApp and print the QR code.',
+    h1: 'Free Digital Visiting Card Maker',
+    lead: 'Make a mobile visiting card with its own link, like <b>inovix.co.in/card/your-shop</b>. Customers can call, WhatsApp, get directions, save your number and pay by UPI in one tap. Share it on WhatsApp or print the QR code on your counter.',
+    css: `
+    .vc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+    .vc-sec{margin-top:20px}
+    .vc-sec>h3{font-size:14px;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+    .vc-done{margin-top:22px;border:1px solid rgba(37,211,102,.4);background:rgba(37,211,102,.07);border-radius:18px;padding:20px}
+    .vc-done h3{color:#fff;font-size:18px;margin-bottom:10px}
+    .vc-done .tool-input{width:100%;margin-top:6px}
+    .vc-qr{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:16px}
+    .vc-qr img{background:#fff;border-radius:12px;padding:8px;width:150px;height:150px}
+    .vc-warn{color:#fbbf24;font-size:13.5px;margin-top:8px}`,
+    tool: `      <form id="vcForm" autocomplete="on">
+      <div class="vc-sec" style="margin-top:0"><h3>Business</h3><div class="vc-grid">
+${F('vcName', 'Business name *', 'required maxlength="80" placeholder="e.g. Sharma Sweets"')}
+${F('vcTagline', 'What you do (one line)', 'maxlength="120" placeholder="e.g. Pure ghee sweets & namkeen since 1995"')}
+${F('vcPerson', 'Your name (optional)', 'maxlength="60"')}
+${F('vcRole', 'Your role (optional)', 'maxlength="60" placeholder="e.g. Owner"')}
+        <div class="tool-field"><label class="tool-label" for="vcLogo">Logo / photo (optional)</label><input id="vcLogo" type="file" accept="image/*" class="tool-input" /></div>
+        <div class="tool-field"><label class="tool-label" for="vcColor">Card colour</label><input id="vcColor" type="color" value="#0ea5e9" class="tool-input" style="height:48px;padding:6px" /></div>
+      </div></div>
+      <div class="vc-sec"><h3>Contact</h3><div class="vc-grid">
+${F('vcPhone', 'Phone *', 'type="tel" maxlength="16" placeholder="e.g. 9876543210"')}
+${F('vcWhatsapp', 'WhatsApp (if different)', 'type="tel" maxlength="16"')}
+${F('vcEmail', 'Email (optional)', 'type="email" maxlength="100"')}
+${F('vcUpi', 'UPI ID for payments (optional)', 'maxlength="60" placeholder="e.g. sharmasweets@okaxis"')}
+${F('vcAddress', 'Address', 'maxlength="200"', true)}
+${F('vcMaps', 'Google Maps link (optional)', 'maxlength="300" placeholder="Paste your Google Maps share link"', true)}
+      </div></div>
+      <div class="vc-sec"><h3>More (optional)</h3><div class="vc-grid">
+${F('vcServices', 'Services / products (comma separated)', 'maxlength="600" placeholder="e.g. Sweets, Namkeen, Party orders, Gift boxes"', true)}
+${F('vcHours', 'Timings', 'maxlength="120" placeholder="e.g. Mon–Sun 8am–10pm"')}
+${F('vcWebsite', 'Website', 'maxlength="300"')}
+${F('vcInstagram', 'Instagram link', 'maxlength="300"')}
+${F('vcFacebook', 'Facebook link', 'maxlength="300"')}
+${F('vcYoutube', 'YouTube link', 'maxlength="300"')}
+${F('vcSlug', 'Your link name (optional)', 'maxlength="40" placeholder="e.g. sharma-sweets-panipat"')}
+      </div></div>
+      <input type="text" id="vcHp" name="company_website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+      <div class="x-row" style="margin-top:20px">
+        <button type="submit" id="vcBtn" class="x-btn">Create my card</button>
+      </div>
+      <div class="x-note">Your card is public: anyone with the link can see it. Only add details you want customers to see.</div>
+      <div id="vcErr" class="x-err" aria-live="polite"></div>
+      </form>
+      <div id="vcOut"></div>`,
+    js: `// DIGITAL VISITING CARD
+    const byId = id => document.getElementById(id);
+    const escH = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const KEYS = { name: 'vcName', tagline: 'vcTagline', person: 'vcPerson', role: 'vcRole', phone: 'vcPhone', whatsapp: 'vcWhatsapp', email: 'vcEmail', upi: 'vcUpi', address: 'vcAddress', maps: 'vcMaps', services: 'vcServices', hours: 'vcHours', website: 'vcWebsite', instagram: 'vcInstagram', facebook: 'vcFacebook', youtube: 'vcYoutube', color: 'vcColor' };
+    const mine = { get() { try { return JSON.parse(localStorage.getItem('vcx_mine') || '[]'); } catch (e) { return []; } }, add(c) { try { const l = this.get().filter(x => x.slug !== c.slug); l.unshift(c); localStorage.setItem('vcx_mine', JSON.stringify(l.slice(0, 10))); } catch (e) {} } };
+    let logo = '', editing = null;
+    function collect() { const d = {}; for (const [k, id] of Object.entries(KEYS)) d[k] = byId(id).value.trim(); d.logo = logo; return d; }
+    function fill(d) { for (const [k, id] of Object.entries(KEYS)) if (d[k] != null) byId(id).value = d[k]; logo = d.logo || ''; }
+    byId('vcLogo').onchange = ev => {
+      const f = ev.target.files[0]; if (!f) return;
+      const img = new Image(); const rd = new FileReader();
+      rd.onload = () => { img.onload = () => { const c = document.createElement('canvas'); const s = 200, k = Math.min(1, s / Math.max(img.width, img.height)); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); logo = c.toDataURL('image/jpeg', 0.85); }; img.src = rd.result; };
+      rd.readAsDataURL(f);
+    };
+    function done(slug, token) {
+      const pub = location.origin + '/card/' + slug;
+      const edit = location.origin + '/tools/digital-visiting-card?edit=' + slug + '#t=' + token;
+      const name = byId('vcName').value.trim();
+      const wa = 'https://wa.me/?text=' + encodeURIComponent(name + ' – save our contact & reach us in one tap: ' + pub);
+      const qr = 'https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=8&data=' + encodeURIComponent(pub);
+      byId('vcOut').innerHTML = '<div class="vc-done"><h3>' + (editing ? '✅ Card updated' : '🎉 Your card is live') + '</h3>' +
+        '<div class="tool-label">Your card link (share this)</div><input class="tool-input" readonly value="' + escH(pub) + '" onclick="this.select()">' +
+        '<div class="x-row" style="margin-top:10px"><a class="x-btn wa" target="_blank" rel="noopener" href="' + escH(wa) + '">Share on WhatsApp</a><a class="x-btn ghost" target="_blank" rel="noopener" href="' + escH(pub) + '">Open my card</a></div>' +
+        '<div class="vc-qr"><img src="' + escH(qr) + '" alt="QR code for your card"><div style="color:#cbd5e1;font-size:14px;max-width:340px">Print this QR code on your counter, bill or shop board. Customers scan it to save your number and WhatsApp you. <a style="color:#38bdf8" href="' + escH(qr) + '" target="_blank" rel="noopener" download>Open QR image</a></div></div>' +
+        '<div style="margin-top:16px" class="tool-label">Secret edit link (save it, do not share)</div><input class="tool-input" readonly value="' + escH(edit) + '" onclick="this.select()">' +
+        '<div class="vc-warn">⚠️ Save this edit link (for example, send it to yourself on WhatsApp). Anyone with it can change your card, and we cannot recover it.</div></div>';
+      byId('vcOut').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      mine.add({ slug, token, name });
+    }
+    byId('vcForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      byId('vcErr').textContent = '';
+      const btn = byId('vcBtn'); btn.disabled = true; btn.textContent = editing ? 'Saving…' : 'Creating…';
+      try {
+        const payload = editing ? { slug: editing.slug, token: editing.token, data: collect() } : { slug: byId('vcSlug').value.trim(), data: collect(), company_website: byId('vcHp').value };
+        const r = await fetch('/api/card', { method: editing ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        const j = await r.json();
+        if (j.error) { byId('vcErr').textContent = j.error; return; }
+        done(editing ? editing.slug : j.slug, editing ? editing.token : j.token);
+      } catch (err) { byId('vcErr').textContent = 'Could not save. Please check your internet and try again.'; }
+      finally { btn.disabled = false; btn.textContent = editing ? 'Save changes' : 'Create my card'; }
+    });
+    (async () => {
+      const slug = new URLSearchParams(location.search).get('edit');
+      const t = (location.hash.match(/^#t=([A-Za-z0-9_-]+)$/) || [])[1];
+      if (!slug || !t) return;
+      try {
+        const j = await (await fetch('/api/card?slug=' + encodeURIComponent(slug))).json();
+        if (j.error) { byId('vcErr').textContent = j.error; return; }
+        fill(j.data); editing = { slug, token: t };
+        byId('vcSlug').closest('.tool-field').style.display = 'none';
+        byId('vcBtn').textContent = 'Save changes';
+        const n = document.createElement('div'); n.className = 'x-card'; n.style.marginBottom = '16px';
+        n.innerHTML = '<h3>✏️ Editing your card</h3><div style="color:#cbd5e1;font-size:14px">Change anything below and press Save changes. <a style="color:#38bdf8" target="_blank" href="/card/' + escH(slug) + '">Open card</a></div>';
+        byId('vcForm').prepend(n);
+      } catch (e) {}
+    })();
+`,
+    article: `      <h2>Why use a digital visiting card?</h2>
+      <p>Paper cards get lost. A digital card is one link you can send on WhatsApp, put in your Instagram bio, print as a QR code on your counter or add to every bill. Customers tap to call, WhatsApp, get directions, save your number or pay by UPI, without typing anything.</p>
+      <h2>How to make your card</h2>
+      <ol>
+        <li>Enter your business name, one line about what you do and your phone number.</li>
+        <li>Add your address, Google Maps link, services, timings, UPI ID and social links if you want.</li>
+        <li>Press <strong>Create my card</strong>. You get your card link, a QR code and a secret edit link.</li>
+        <li>Share the card on WhatsApp and save the edit link safely to update the card later.</li>
+      </ol>
+      <h2>Ideas for using it</h2>
+      <ul>
+        <li>Send it to every new customer after the first call or order.</li>
+        <li>Print the QR code on bills, packaging, the shop counter and your vehicle.</li>
+        <li>Put the link in your WhatsApp Business profile, Instagram bio and Google Business Profile.</li>
+      </ul>
+      <p>Want a full website instead? <a href="/tools/website-cost-calculator">See what a website costs</a> or <a href="/tools/website-audit">check your current website</a>.</p>`,
+    faq: [
+      ['Is the digital visiting card really free?', 'Yes. Making, sharing and editing your card is free. The card shows a small "Free digital visiting card by Inovix" line at the bottom.'],
+      ['Can I edit my card later?', 'Yes, with the secret edit link you get after creating the card. Save it safely: anyone with that link can change your card and we cannot recover a lost link.'],
+      ['Who can see my card?', 'Anyone who has the link or scans the QR code. Only add details you want customers to see. Cards are not listed in Google search by default.'],
+      ['Can customers pay me from the card?', "Yes. If you add your UPI ID, a Pay (UPI) button opens the customer's UPI app on their phone with your UPI ID filled in."],
+      ['Can I get my own domain or a full website?', 'Yes. Inovix builds full business websites with your own domain from ₹4,999. Message us on WhatsApp.'],
+    ],
+    ctaTitle: 'Ready for a full website with your own domain?',
+    ctaText: 'Inovix builds fast business websites with WhatsApp, Google Maps and local SEO. Plans from ₹4,999.',
+    ctaWa: 'Hi Inovix, I made a free digital visiting card and want a full website for my business.',
+  };
+
+  return [rent, salary, card];
 }

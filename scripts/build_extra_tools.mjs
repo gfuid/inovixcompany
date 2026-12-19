@@ -21,6 +21,7 @@ const RELATED = [
   ['website-cost-calculator', '💰 Website & App Cost Calculator'],
   ['rent-receipt-generator', '🏠 Rent Receipt Generator'],
   ['salary-slip-generator', '💼 Salary Slip Generator'],
+  ['digital-visiting-card', '📇 Digital Visiting Card Maker'],
   ['whatsapp-link-generator', '💬 WhatsApp Link Generator'],
   ['gst-calculator', '📊 GST Calculator'],
   ['upi-qr-code-generator', '📱 UPI QR Code Generator'],
@@ -674,9 +675,9 @@ const calc = {
   ctaWa: 'Hi Inovix, I used your website cost calculator and want an exact quote.',
 };
 
-const [rent, salary] = docTools({ SHARE_JS, WORDS_JS, PAPER_CSS });
+const [rent, salary, card] = docTools({ SHARE_JS, WORDS_JS, PAPER_CSS });
 
-for (const t of [audit, invoice, calc, rent, salary]) {
+for (const t of [audit, invoice, calc, rent, salary, card]) {
   const dir = path.join(ROOT, 'tools', t.slug);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), page(t));
@@ -688,7 +689,7 @@ for (const t of [audit, invoice, calc, rent, salary]) {
   const sm = path.join(ROOT, 'public', 'sitemap.xml');
   let x = fs.readFileSync(sm, 'utf8');
   const today = new Date().toISOString().slice(0, 10);
-  for (const t of [audit, invoice, calc, rent, salary]) {
+  for (const t of [audit, invoice, calc, rent, salary, card]) {
     const loc = `${SITE}/tools/${t.slug}`;
     if (!x.includes(`<loc>${loc}</loc>`)) x = x.replace('</urlset>', `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n</urlset>`);
   }
