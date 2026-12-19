@@ -2,6 +2,7 @@
   "cleanUrls": true,
   "redirects": [
     { "source": "/tools/youtube-downloader", "destination": "/tools", "permanent": true },
+    { "source": "/tools/youtube-downloader/", "destination": "/tools", "permanent": true },
     { "source": "/tools/youtube-downloader/:path*", "destination": "/tools", "permanent": true }
   ],
   "rewrites": [
