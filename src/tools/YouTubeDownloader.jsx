@@ -810,6 +810,16 @@ const YouTubeDownloader = () => {
               Files are automatically saved to your default system "Downloads" folder on Windows, Mac, Android, and iOS.
             </p>
           </div>
+
+          <div className="p-6 rounded-2xl bg-[#0e0e11] border border-white/10">
+            <h4 className="text-base font-bold text-white mb-2">Need reels or ads edited for your business?</h4>
+            <p className="text-gray-400 text-sm leading-relaxed">
+              Inovix also edits reels, ads and YouTube videos for local businesses. See our{' '}
+              <a href="/services/video-editing-services-in-panipat" className="text-red-400 underline">video editing services</a>{' '}
+              and{' '}
+              <a href="/services/ai-video-automation-services-in-panipat" className="text-red-400 underline">AI video &amp; automation services</a>.
+            </p>
+          </div>
         </div>
       </div>
 
