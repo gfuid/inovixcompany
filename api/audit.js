@@ -136,7 +136,7 @@ export function analyse(html, ctx) {
   add('Mobile & sharing', 'favicon', favicon ? 'pass' : 'warn', 'Site icon (favicon)', favicon ? 'Found.' : 'Missing.', 'Add a small logo icon. It shows in browser tabs and some Google results.', 1);
 
   // Leads
-  add('Getting enquiries', 'wa', wa ? 'pass' : 'fail', 'WhatsApp button', wa ? 'A WhatsApp link was found.' : 'No WhatsApp link found.', 'Add a "Chat on WhatsApp" button. Most Indian customers prefer WhatsApp to forms.', 3);
+  add('Getting enquiries', 'wa', wa ? 'pass' : 'warn', 'WhatsApp button', wa ? 'A WhatsApp link was found.' : 'No WhatsApp link found in the page code. (A chat button added later by a plugin or script may not be detected, so check your site on a phone.)', 'Add a "Chat on WhatsApp" button. Most Indian customers prefer WhatsApp to forms.', 3);
   add('Getting enquiries', 'tel', tel ? 'pass' : 'warn', 'Tap-to-call phone link', tel ? 'Found.' : 'No tap-to-call link.', 'Make your phone number a tel: link so mobile visitors can call in one tap.', 2);
   add('Getting enquiries', 'form', form || email ? 'pass' : 'warn', 'Enquiry form or email', form ? 'A form was found.' : email ? 'An email link was found.' : 'No form or email link.', 'Add a short enquiry form (name, phone, need) for people who do not want to call.', 1);
   add('Getting enquiries', 'maps', maps ? 'pass' : 'warn', 'Google Maps location', maps ? 'Map or Maps link found.' : 'No Google Maps link found.', 'Link or embed your Google Maps location so local customers can find you.', 1);
@@ -161,6 +161,9 @@ export default async function handler(req, res) {
     try { page = await fetchLimited(u.toString()); } catch (e) {
       const msg = e.name === 'AbortError' ? 'The website took too long to respond (over 9 seconds).' : (e.message && e.message.length < 120 ? e.message : 'Could not open that website.');
       return res.status(200).json({ error: msg });
+    }
+    if ((page.res.status === 403 || page.res.status === 503) && /just a moment|cf-chl|challenge-platform|attention required/i.test(page.body.slice(0, 5000))) {
+      return res.status(200).json({ error: 'This website has bot protection (for example Cloudflare) that blocks automated checks, so we cannot audit it here. Try Google PageSpeed Insights, or send us the link on WhatsApp and we will check it by hand.' });
     }
     const final = new URL(page.finalUrl);
     const origin = final.origin;
