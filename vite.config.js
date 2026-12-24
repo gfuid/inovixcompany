@@ -43,6 +43,8 @@ function multiPageRewritePlugin() {
           }).catch(next);
           return;
         }
+        const legal = pathname.match(/^\/(privacy-policy|terms)\/?$/);
+        if (legal) { req.url = `/${legal[1]}/index.html` + (search ? `?${search}` : ''); return next(); }
         const svc = pathname.match(/^\/services(?:\/([a-z0-9-]+))?\/?$/);
         if (svc) {
           req.url = (svc[1] ? `/services/${svc[1]}/index.html` : '/services/index.html') + (search ? `?${search}` : '');

@@ -6,6 +6,8 @@
     { "source": "/tools/youtube-downloader/:path*", "destination": "/tools", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/terms", "destination": "/terms/index.html" },
+    { "source": "/privacy-policy", "destination": "/privacy-policy/index.html" },
     { "source": "/card/:slug", "destination": "/api/card-page?slug=:slug" },
     { "source": "/why-inovix", "destination": "/why-inovix/index.html" },
     { "source": "/work", "destination": "/work/index.html" },
