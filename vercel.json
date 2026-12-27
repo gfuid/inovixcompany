@@ -6,6 +6,7 @@
     { "source": "/tools/youtube-downloader/:path*", "destination": "/tools", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/pharmacy-price-disclosure", "destination": "/pharmacy-price-disclosure/index.html" },
     { "source": "/terms", "destination": "/terms/index.html" },
     { "source": "/privacy-policy", "destination": "/privacy-policy/index.html" },
     { "source": "/card/:slug", "destination": "/api/card-page?slug=:slug" },

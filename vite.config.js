@@ -43,7 +43,7 @@ function multiPageRewritePlugin() {
           }).catch(next);
           return;
         }
-        const legal = pathname.match(/^\/(privacy-policy|terms)\/?$/);
+        const legal = pathname.match(/^\/(privacy-policy|terms|pharmacy-price-disclosure)\/?$/);
         if (legal) { req.url = `/${legal[1]}/index.html` + (search ? `?${search}` : ''); return next(); }
         const svc = pathname.match(/^\/services(?:\/([a-z0-9-]+))?\/?$/);
         if (svc) {
