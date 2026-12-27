@@ -44,8 +44,8 @@ export const TOOLS = [
     name: 'Image Compressor',
     category: 'Image',
     appCategory: 'MultimediaApplication',
-    title: 'Image Compressor – Compress JPG/PNG to 20KB, 50KB, 100KB Free',
-    desc: 'Compress images online to a target size like 20KB, 50KB or 100KB. Resize and convert JPG, PNG or WebP in your browser. Photos are never uploaded. Free, no signup.',
+    title: 'Image Compressor to 20KB, 50KB, 100KB – JPG/JPEG Size Reducer',
+    desc: 'Reduce JPG, JPEG or PNG photo size in KB: type 20, 50 or 100 KB and download. Works in your browser, photos are never uploaded. Free, no signup.',
     h1: 'Free Image Compressor – Reduce Photo Size in KB',
     intro: 'Make a photo smaller in KB for form uploads, WhatsApp, email or your website. Set a <strong>target size</strong> (for example 50 KB) and the tool finds the best quality that fits. Everything runs in your browser, so your photo never leaves your phone or computer.',
     steps: [
@@ -56,6 +56,12 @@ export const TOOLS = [
     body: `
       <h2>Compress an image to an exact size</h2>
       <p>Many online forms accept only photos under a fixed size, such as 20 KB to 50 KB for a photo or 10 KB to 20 KB for a signature. Type the limit in <strong>Target size</strong>. The tool lowers the JPEG quality step by step and, if that is not enough, reduces the dimensions until the file fits. Always check the exact size and pixel dimensions in the official notice of the form you are filling.</p>
+      <h2>Compress JPG to 20KB, 50KB or 100KB</h2>
+      <ul>
+        <li><strong>JPEG to 20 KB (10–20 KB range):</strong> type 20 as the target and set the maximum width to about 300–400 px. Good for signatures and small form photos.</li>
+        <li><strong>Photo between 20 KB and 50 KB:</strong> type 50 as the target. The result comes in at or under 50 KB; check that it is not below the form's minimum size.</li>
+        <li><strong>JPG to 100 KB:</strong> type 100 as the target. Usually enough for product photos and documents that must stay readable.</li>
+      </ul>
       <h2>Which format should I choose?</h2>
       <ul>
         <li><strong>JPEG:</strong> accepted almost everywhere. Best for photos and form uploads.</li>
